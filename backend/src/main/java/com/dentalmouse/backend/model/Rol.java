@@ -2,6 +2,6 @@ package com.dentalmouse.backend.model;
 
 public enum Rol {
     PACIENTE,
-    ESPECIALESTA,
+    ESPECIALISTA,
     ADMIN
 }
