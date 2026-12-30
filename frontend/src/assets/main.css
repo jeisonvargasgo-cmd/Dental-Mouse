@@ -1,0 +1,7 @@
+@import "tailwindcss";
+
+@theme {
+  --color-dental-900: #0b2e4f;
+  --color-dental-700: #14568c;
+  --color-dental-100: #dceefb;
+}
