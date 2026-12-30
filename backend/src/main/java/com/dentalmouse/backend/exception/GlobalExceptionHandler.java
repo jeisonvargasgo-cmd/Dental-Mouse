@@ -53,6 +53,10 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.CONFLICT)
                 .body(ErrorRespuesta.de(409, "La operación viola una restricción de la base de datos"));
     }
+    @ExceptionHandler(SolicitudInvalidaException.class)
+    public ResponseEntity<ErrorRespuesta> solicitudInvalida(SolicitudInvalidaException ex) {
+        return ResponseEntity.badRequest().body(ErrorRespuesta.de(400, ex.getMessage()));
+    }
 
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ErrorRespuesta> generico(Exception ex) {
