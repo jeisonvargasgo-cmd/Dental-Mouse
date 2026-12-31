@@ -1,4 +1,5 @@
-<script setup>
+<script setup lang="ts">
+
 import { useRouter } from 'vue-router'
 const router = useRouter()
 import { ref, reactive } from 'vue'
