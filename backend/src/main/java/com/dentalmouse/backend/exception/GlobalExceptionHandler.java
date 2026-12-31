@@ -58,6 +58,13 @@ public class GlobalExceptionHandler {
         return ResponseEntity.badRequest().body(ErrorRespuesta.de(400, ex.getMessage()));
     }
 
+    @ExceptionHandler(CredencialesInvalidasException.class)
+    public ResponseEntity<ErrorRespuesta> credenciales(CredencialesInvalidasException ex) {
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                .body(ErrorRespuesta.de(401, ex.getMessage()));
+    }
+
+
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ErrorRespuesta> generico(Exception ex) {
         // Errores propios de Spring MVC (ruta inexistente, método no permitido...) conservan su código.
